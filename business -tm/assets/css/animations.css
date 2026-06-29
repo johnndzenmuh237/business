@@ -1,0 +1,82 @@
+/* ==========================================================================
+   VANTAGE — Business Pro Template
+   animations.css — Keyframes + scroll-reveal utilities (driven by main.js)
+   ========================================================================== */
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+@keyframes scaleIn{
+  from{opacity:0;transform:scale(0.94);}
+  to{opacity:1;transform:scale(1);}
+}
+@keyframes drawLine{
+  from{transform:scaleX(0);}
+  to{transform:scaleX(1);}
+}
+@keyframes floatY{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+@keyframes spin{
+  to{transform:rotate(360deg);}
+}
+@keyframes shimmer{
+  0%{background-position:-200% 0;}
+  100%{background-position:200% 0;}
+}
+
+/* Reveal-on-scroll: main.js toggles .is-visible via IntersectionObserver */
+[data-reveal]{
+  opacity:0;
+  transform:translateY(28px);
+  transition:opacity 760ms var(--ease-out), transform 760ms var(--ease-out);
+}
+[data-reveal].is-visible{opacity:1;transform:translateY(0);}
+[data-reveal="fade"]{transform:none;}
+[data-reveal="scale"]{transform:scale(0.94);}
+[data-reveal="scale"].is-visible{transform:scale(1);}
+
+/* Staggered children: add data-reveal-group, children get incremental delay */
+[data-reveal-group] > *{transition-delay:calc(var(--stagger-i, 0) * 90ms);}
+
+@media (prefers-reduced-motion: reduce){
+  [data-reveal]{opacity:1 !important;transform:none !important;transition:none !important;}
+}
+
+.float{animation:floatY 6s ease-in-out infinite;}
+.spin-slow{animation:spin 18s linear infinite;}
+
+/* Hero entrance (plays once on load, no JS required) */
+.hero-eyebrow,.hero h1,.hero-lede,.hero-cta-row,.hero-stats{
+  animation:fadeUp 800ms var(--ease-out) both;
+}
+.hero h1{animation-delay:80ms;}
+.hero-lede{animation-delay:160ms;}
+.hero-cta-row{animation-delay:240ms;}
+.hero-stats{animation-delay:320ms;}
+.hero-panel{animation:scaleIn 900ms var(--ease-out) 200ms both;}
+
+/* Marquee for logo strip */
+.marquee-track{display:flex;gap:var(--space-2xl);animation:marquee 28s linear infinite;width:max-content;}
+@keyframes marquee{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+.marquee-wrap{overflow:hidden;}
+.marquee-wrap:hover .marquee-track{animation-play-state:paused;}
+
+/* Skeleton shimmer (used while async form actions resolve) */
+.is-loading{
+  position:relative;color:transparent !important;pointer-events:none;
+}
+.is-loading::after{
+  content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;
+  border:2px solid rgba(255,255,255,0.4);border-top-color:#fff;animation:spin 700ms linear infinite;
+}
+.btn-outline.is-loading::after,.btn-ghost.is-loading::after{border-color:rgba(16,20,31,0.25);border-top-color:var(--ink-900);}
